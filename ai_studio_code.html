@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>性格測驗</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #0056b3;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .question-block {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fdfdfd;
+        }
+        .question-block p {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        .question-block label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .question-block input[type="radio"] {
+            margin-right: 10px;
+        }
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            background-color: #e9f7ff;
+            text-align: center;
+            font-size: 1.1em;
+            color: #0056b3;
+            display: none; /* 初始隱藏 */
+        }
+        #result h3 {
+            color: #0056b3;
+            margin-bottom: 15px;
+        }
+        .score-range {
+            font-weight: bold;
+            color: #0056b3;
+        }
+        .type {
+            font-weight: bold;
+            color: #d9534f; /* 內向型 */
+        }
+        .type.balance {
+            color: #f0ad4e; /* 平衡型 */
+        }
+        .type.adventure {
+            color: #5cb85c; /* 外向型 */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>性格測驗</h1>
+        <p style="text-align: center;">請根據你的實際情況，選擇最符合你的一項。</p>
+
+        <form id="quizForm">
+            <!-- 問題 1 -->
+            <div class="question-block">
+                <p>1. 當你面對壓力或挑戰時，你通常會：</p>
+                <label><input type="radio" name="q1" value="1" required> A. 躲避問題，等待情況自然好轉。</label>
+                <label><input type="radio" name="q1" value="2"> B. 積極面對，尋求解決方案。</label>
+                <label><input type="radio" name="q1" value="3"> C. 與他人討論，尋求幫助。</label>
+                <label><input type="radio" name="q1" value="4"> D. 靜下心來，獨自思考問題。</label>
+            </div>
+
+            <!-- 問題 2 -->
+            <div class="question-block">
+                <p>2. 當你需要做出重大決策時，你通常會：</p>
+                <label><input type="radio" name="q2" value="1" required> A. 仔細考慮每一個選項的利弊，並徵求他人意見。</label>
+                <label><input type="radio" name="q2" value="2"> B. 根據直覺做出決定，快速行動。</label>
+                <label><input type="radio" name="q2" value="3"> C. 反覆思考，遲遲無法做出決定。</label>
+                <label><input type="radio" name="q2" value="4"> D. 信任過去的經驗，快速選擇熟悉的方案。</label>
+            </div>
+
+            <!-- 問題 3 -->
+            <div class="question-block">
+                <p>3. 你在團隊中的角色通常是：</p>
+                <label><input type="radio" name="q3" value="1" required> A. 領導者，喜歡指引方向。</label>
+                <label><input type="radio" name="q3" value="2"> B. 協作者，樂於幫助大家達成共識。</label>
+                <label><input type="radio" name="q3" value="3"> C. 支援者，提供實際的幫助和建議。</label>
+                <label><input type="radio" name="q3" value="4"> D. 觀察者，少參與討論，但注意細節。</label>
+            </div>
+
+            <!-- 問題 4 -->
+            <div class="question-block">
+                <p>4. 當你與陌生人交談時，你通常會：</p>
+                <label><input type="radio" name="q4" value="1" required> A. 感到緊張，盡量避免對話。</label>
+                <label><input type="radio" name="q4" value="2"> B. 感到輕鬆，樂於交流。</label>
+                <label><input type="radio" name="q4" value="3"> C. 小心翼翼，聆聽對方的話語。</label>
+                <label><input type="radio" name="q4" value="4"> D. 偏好不主動，等待對方開啟話題。</label>
+            </div>
+
+            <!-- 問題 5 -->
+            <div class="question-block">
+                <p>5. 你如何處理不確定的情況？</p>
+                <label><input type="radio" name="q5" value="1" required> A. 感到焦慮，尋求確定的信息。</label>
+                <label><input type="radio" name="q5" value="2"> B. 能接受不確定性，保持冷靜。</label>
+                <label><input type="radio" name="q5" value="3"> C. 希望他人幫助做決定，依賴他人的意見。</label>
+                <label><input type="radio" name="q5" value="4"> D. 視情況而定，有時會冒險，有時會小心。</label>
+            </div>
+
+            <!-- 問題 6 -->
+            <div class="question-block">
+                <p>6. 當遇到困難時，你通常：</p>
+                <label><input type="radio" name="q6" value="1" required> A. 會感到沮喪，失去動力。</label>
+                <label><input type="radio" name="q6" value="2"> B. 會冷靜分析問題，找到解決方案。</label>
+                <label><input type="radio" name="q6" value="3"> C. 會尋求他人幫助，依賴群體智慧。</label>
+                <label><input type="radio" name="q6" value="4"> D. 會自我反思，檢討自己的錯誤，從中學習。</label>
+            </div>
+
+            <!-- 問題 7 -->
+            <div class="question-block">
+                <p>7. 你喜歡的工作環境是：</p>
+                <label><input type="radio" name="q7" value="1" required> A. 穩定和有條理，計劃性強。</label>
+                <label><input type="radio" name="q7" value="2"> B. 充滿挑戰和變化，動態感強。</label>
+                <label><input type="radio" name="q7" value="3"> C. 和諧與合作，團隊氛圍濃厚。</label>
+                <label><input type="radio" name="q7" value="4"> D. 獨立性強，能夠自由地發揮。</label>
+            </div>
+
+            <!-- 問題 8 -->
+            <div class="question-block">
+                <p>8. 在與朋友相處時，你通常：</p>
+                <label><input type="radio" name="q8" value="1" required> A. 喜歡組織活動，掌控全局。</label>
+                <label><input type="radio" name="q8" value="2"> B. 喜歡隨意相處，輕鬆自在。</label>
+                <label><input type="radio" name="q8" value="3"> C. 偏向聆聽，較少主動發言。</label>
+                <label><input type="radio" name="q8" value="4"> D. 喜歡與少數朋友深入交流，而不是大範圍社交。</label>
+            </div>
+
+            <!-- 問題 9 -->
+            <div class="question-block">
+                <p>9. 當面對不確定或矛盾的情況時，你的反應是：</p>
+                <label><input type="radio" name="q9" value="1" required> A. 會感到焦慮和困惑。</label>
+                <label><input type="radio" name="q9" value="2"> B. 會迅速做出決定，儘快處理。</label>
+                <label><input type="radio" name="q9" value="3"> C. 會徹底了解情況，尋找所有可能的解釋。</label>
+                <label><input type="radio" name="q9" value="4"> D. 會考慮多種可能性，並保持靈活應對。</label>
+            </div>
+
+            <!-- 問題 10 -->
+            <div class="question-block">
+                <p>10. 你如何看待改變？</p>
+                <label><input type="radio" name="q10" value="1" required> A. 害怕改變，偏好保持現狀。</label>
+                <label><input type="radio" name="q10" value="2"> B. 樂於接受變化，喜歡挑戰自我。</label>
+                <label><input type="radio" name="q10" value="3"> C. 會小心適應，避免過於劇烈的改變。</label>
+                <label><input type="radio" name="q10" value="4"> D. 遇到改變時，會分析其帶來的長期影響。</label>
+            </div>
+
+            <div class="button-container">
+                <button type="submit">查看結果</button>
+            </div>
+        </form>
+
+        <div id="result">
+            <h3>你的測驗結果：</h3>
+            <p>總分：<span id="totalScore"></span> 分</p>
+            <p>類型：<span id="personalityType"></span></p>
+            <p><span id="typeDescription"></span></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表單預設提交行為
+
+            let totalScore = 0;
+            const questions = document.querySelectorAll('.question-block');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const selectedOption = q.querySelector(`input[name="q${index + 1}"]:checked`);
+                if (selectedOption) {
+                    totalScore += parseInt(selectedOption.value);
+                } else {
+                    allAnswered = false;
+                }
+            });
+
+            if (!allAnswered) {
+                alert('請回答所有問題才能查看結果！');
+                return;
+            }
+
+            document.getElementById('totalScore').textContent = totalScore;
+
+            let personalityType = '';
+            let typeDescription = '';
+            let typeClass = '';
+
+            if (totalScore >= 10 && totalScore <= 20) {
+                personalityType = '內向型、保守型';
+                typeDescription = '你偏好安穩、穩定的生活，可能對於新鮮事物或挑戰會感到壓力。你更願意與熟悉的人和事物保持聯繫，並且在面對困難時會較為保守。';
+                typeClass = 'type';
+            } else if (totalScore >= 21 && totalScore <= 30) {
+                personalityType = '平衡型、合作型';
+                typeDescription = '你具備一定的適應性，能夠根據情況做出調整。你既能夠處理不確定性，又不會對改變感到過度不安。你喜歡與他人合作，並且在解決問題時偏向團隊合作。';
+                typeClass = 'type balance';
+            } else if (totalScore >= 31 && totalScore <= 40) {
+                personalityType = '外向型、冒險型';
+                typeDescription = '你喜歡面對挑戰，並且具有較高的自信心和冒險精神。你在面對壓力時能夠冷靜處理，並且不怕改變，對新事物有著強烈的好奇心。你喜歡積極參與各種活動並展現領導力。';
+                typeClass = 'type adventure';
+            }
+
+            document.getElementById('personalityType').textContent = personalityType;
+            document.getElementById('personalityType').className = typeClass; // 添加樣式類別
+            document.getElementById('typeDescription').textContent = typeDescription;
+            document.getElementById('result').style.display = 'block'; // 顯示結果區塊
+        });
+    </script>
+</body>
+</html>
